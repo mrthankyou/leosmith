@@ -1,0 +1,19 @@
+[package]
+name = "leo-smith"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Csmith-style random program generator for Leo/Aleo, for testing the Leo compiler."
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "leo-smith"
+path = "src/main.rs"
+
+# Deliberately std-only: the generator must be usable by any verifier, inside or outside
+# this workspace, and its output for a given seed must never change because a dependency
+# was upgraded.
+[dependencies]

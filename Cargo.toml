@@ -1,0 +1,35 @@
+[workspace]
+members = ["leo-smith", "leo-smith-check"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+# The Leo compiler under test, pinned to a commit (Leo 4.5.0). To test another version,
+# change `rev`; to test a local checkout (e.g. with a fix applied), replace each `git` + `rev`
+# with `path = "../leo/crates/<crate>"`.
+leo-ast      = { git = "https://github.com/aleo-labs-protocol/leo", rev = "593acddc4d8bfff132e40de5c27e0bf17c67b424" }
+leo-compiler = { git = "https://github.com/aleo-labs-protocol/leo", rev = "593acddc4d8bfff132e40de5c27e0bf17c67b424" }
+leo-errors   = { git = "https://github.com/aleo-labs-protocol/leo", rev = "593acddc4d8bfff132e40de5c27e0bf17c67b424" }
+leo-span     = { git = "https://github.com/aleo-labs-protocol/leo", rev = "593acddc4d8bfff132e40de5c27e0bf17c67b424" }
+# The VM the programs run in, with the same features Leo's own workspace enables.
+snarkvm      = { version = "5.0.0", features = ["dev-network", "dev_skip_checks"] }
+indexmap     = "2.14"
+tracing      = "0.1"
+
+# snarkVM is very slow unoptimized; these match the Leo workspace's profiles.
+[profile.dev]
+opt-level = 2
+incremental = true
+debug-assertions = false
+
+[profile.test]
+opt-level = 2
+incremental = true
+debug = true
+debug-assertions = true
+
+[profile.release]
+opt-level = 3
+lto = "thin"

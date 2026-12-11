@@ -1,0 +1,21 @@
+[package]
+name = "leo-smith-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Validates leo-smith: compiles generated programs with the Leo compiler and runs them in snarkVM."
+license = "MIT"
+
+[[bin]]
+name = "leo-smith-check"
+path = "src/main.rs"
+
+[dependencies]
+leo-smith    = { path = "../leo-smith" }
+leo-ast      = { workspace = true }
+leo-compiler = { workspace = true }
+leo-errors   = { workspace = true }
+leo-span     = { workspace = true }
+indexmap     = { workspace = true }
+snarkvm      = { workspace = true }
+tracing      = { workspace = true }
